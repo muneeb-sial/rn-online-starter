@@ -1,0 +1,21 @@
+import { api } from '@/config/axios-client.config';
+import type { {{pascalCase routeName}}RequestType, {{pascalCase routeName}}ResponseType } from '@/types/{{routeName}}.type';
+
+export const {{pascalCase routeName}}Service = {
+  create: async (data: {{pascalCase routeName}}RequestType) => {
+    const res = await api.post<{{pascalCase routeName}}ResponseType>('/{{routeName}}', data);
+    return res.data;
+  },
+  read: async (id: string) => {
+    const res = await api.get<{{pascalCase routeName}}ResponseType>(`/{{routeName}}/${id}`);
+    return res.data;
+  },
+  update: async (id: string, data: {{pascalCase routeName}}RequestType) => {
+    const res = await api.put<{{pascalCase routeName}}ResponseType>(`/{{routeName}}/${id}`, data);
+    return res.data;
+  },
+  delete: async (id: string) => {
+    const res = await api.delete<{{pascalCase routeName}}ResponseType>(`/{{routeName}}/${id}`);
+    return res.data;
+  },
+};
